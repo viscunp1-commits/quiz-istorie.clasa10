@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Istorie Antică – 50 de Întrebări</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Ecran de start -->
+    <section id="start-screen" class="card start-card">
+      <div class="badge">Istorie Antică • 20 de Teme</div>
+      <h1>Quiz Interactiv de Istorie Antică</h1>
+      <p class="subtitle">
+        Testează-ți cunoștințele prin 50 de întrebări (30 grilă și 20 Adevărat / Fals echilibrate) formulate exact pe baza celor 20 de teme. Întrebările și variantele sunt amestecate aleatoriu.
+      </p>
+
+      <div class="controls-grid">
+        <div class="control-group">
+          <label for="topic-filter">Alege tema de studiu:</label>
+          <select id="topic-filter">
+            <option value="all">Toate cele 20 de teme (50 întrebări)</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="start-btn" class="btn btn-primary btn-large">Începe Quiz-ul</button>
+    </section>
+
+    <!-- Ecran de quiz -->
+    <section id="quiz-screen" class="card quiz-card hidden">
+      <div class="quiz-header">
+        <div class="stats-row">
+          <span id="question-counter" class="pill">Întrebarea 1 / 50</span>
+          <span id="score-counter" class="pill pill-score">Scor: 0</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="question-meta">
+        <span id="topic-tag" class="topic-badge">Tema 1</span>
+        <span id="type-tag" class="type-badge">Grilă</span>
+      </div>
+
+      <h2 id="question-text" class="question-title">Întrebarea se încarcă...</h2>
+
+      <div id="options-container" class="options-list"></div>
+
+      <div id="feedback-box" class="feedback-box hidden">
+        <div id="feedback-status" class="feedback-status"></div>
+        <p id="feedback-explanation" class="feedback-text"></p>
+      </div>
+
+      <div class="quiz-footer">
+        <button id="quit-btn" class="btn btn-ghost">Înapoi la meniu</button>
+        <button id="next-btn" class="btn btn-primary hidden">Următoarea întrebare →</button>
+      </div>
+    </section>
+
+    <!-- Ecran de rezultate -->
+    <section id="result-screen" class="card result-card hidden">
+      <div class="badge">Rezultate Finale</div>
+      <h2 id="result-title">Felicitări!</h2>
+      <div class="score-circle">
+        <span id="final-percentage">0%</span>
+        <small id="final-fraction">0 / 50 corecte</small>
+      </div>
+      <p id="result-message" class="subtitle"></p>
+
+      <div class="result-actions">
+        <button id="retry-wrong-btn" class="btn btn-secondary hidden">Reia doar întrebările greșite</button>
+        <button id="restart-btn" class="btn btn-primary">Reîncepe tot testul</button>
+      </div>
+
+      <div id="review-section" class="review-section hidden">
+        <h3>Recapitularea întrebărilor greșite</h3>
+        <div id="review-list" class="review-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
